@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Default Alive Calculator: will your startup reach profitability?</title>
+    <meta name="description" content="Free calculator to see if your startup is default alive: your break-even month, when your cash runs out, and how much capital you are missing. Based on Paul Graham." />
+    <link rel="canonical" href="https://default-alive.santiagoaceves.com/en/" />
+    <link rel="alternate" hreflang="es" href="https://default-alive.santiagoaceves.com/" />
+    <link rel="alternate" hreflang="en" href="https://default-alive.santiagoaceves.com/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://default-alive.santiagoaceves.com/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="author" content="Santiago Aceves" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://default-alive.santiagoaceves.com/en/" />
+    <meta property="og:title" content="Default Alive Calculator: will your startup reach profitability?" />
+    <meta property="og:description" content="Free calculator to see if your startup is default alive: your break-even month, when your cash runs out, and how much capital you are missing. Based on Paul Graham." />
+    <meta property="og:image" content="https://default-alive.santiagoaceves.com/og-en.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Default Alive Calculator: will your startup reach profitability?" />
+    <meta name="twitter:description" content="Free calculator to see if your startup is default alive: your break-even month, when your cash runs out, and how much capital you are missing. Based on Paul Graham." />
+    <meta name="twitter:image" content="https://default-alive.santiagoaceves.com/og-en.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Default Alive Calculator", "url": "https://default-alive.santiagoaceves.com/en/", "description": "Free calculator to see if your startup is default alive: your break-even month, when your cash runs out, and how much capital you are missing. Based on Paul Graham.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Santiago Aceves", "url": "https://santiagoaceves.com"}}, {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What is the difference between runway and default alive?", "acceptedAnswer": {"@type": "Answer", "text": "Runway tells you how many months your cash lasts if nothing changes. Default alive tells you whether, with your growth, you become profitable before that runway ends."}}, {"@type": "Question", "name": "What monthly growth should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Your average monthly revenue growth over the last 3 to 6 months. If it swings a lot, also try a conservative scenario."}}, {"@type": "Question", "name": "What if I am default dead?", "acceptedAnswer": {"@type": "Answer", "text": "You have three levers: spend less, grow faster, or raise the missing capital. The calculator tells you how much is missing."}}, {"@type": "Question", "name": "Is my data stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser. Your numbers only live in the link, so you can share the scenario."}}]}]</script>
+  </head>
+  <body class="bg-white text-gray-600 font-light antialiased">
+    <main class="max-w-3xl mx-auto px-5 sm:px-6 py-6 sm:py-16">
+      <nav class="flex justify-between text-sm text-gray-400">
+        <a href="https://santiagoaceves.com" class="hover:text-gray-900">santiagoaceves.com</a>
+        <a href="/" hreflang="es" data-lang-switch class="hover:text-gray-900">ES</a>
+      </nav>
+      <header class="mt-8 sm:mt-20">
+        <h1 class="text-3xl sm:text-4xl font-light tracking-tight text-gray-900">Default Alive Calculator</h1>
+        <p class="mt-3 sm:text-lg">Will your startup reach profitability before it runs out of cash? Enter your numbers and find out instantly.</p>
+      </header>
+      <div class="my-7 sm:my-10 w-8 h-px bg-gray-200"></div>
+      <div id="root"></div>
+      <div class="mt-16 mb-16 w-8 h-px bg-gray-200"></div>
+      <article class="space-y-10 leading-relaxed">
+        <section>
+          <h2 class="text-xl font-normal text-gray-900">What does default alive mean?</h2>
+          <p class="mt-3">Paul Graham, co-founder of Y Combinator, calls a startup <em>default alive</em> if, with its current expenses and growth, it reaches profitability before the money runs out. If not, it is <em>default dead</em>: to survive it has to spend less, grow faster, or raise money.</p>
+        </section>
+        <section>
+          <h2 class="text-xl font-normal text-gray-900">How it is calculated</h2>
+          <ul class="mt-3 list-disc pl-5 space-y-1.5">
+          <li>Revenue grows every month at your growth rate minus churn.</li>
+          <li>Expenses stay flat.</li>
+          <li>Each month, cash goes up or down by the gap between revenue and expenses.</li>
+          <li>Break-even is the first month revenue covers expenses and is no longer shrinking.</li>
+          <li>You are default alive if you reach that month without cash going below zero. We simulate up to 5 years.</li>
+          </ul>
+        </section>
+        <section>
+          <h2 class="text-xl font-normal text-gray-900">Frequently asked questions</h2>
+          <div class="mt-2">
+          <details class="group border-b border-gray-100 py-4">
+            <summary class="cursor-pointer list-none text-gray-900 flex justify-between gap-4">What is the difference between runway and default alive?<span class="text-gray-400 group-open:rotate-45 transition-transform">+</span></summary>
+            <p class="mt-2">Runway tells you how many months your cash lasts if nothing changes. Default alive tells you whether, with your growth, you become profitable before that runway ends.</p>
+          </details>
+          <details class="group border-b border-gray-100 py-4">
+            <summary class="cursor-pointer list-none text-gray-900 flex justify-between gap-4">What monthly growth should I use?<span class="text-gray-400 group-open:rotate-45 transition-transform">+</span></summary>
+            <p class="mt-2">Your average monthly revenue growth over the last 3 to 6 months. If it swings a lot, also try a conservative scenario.</p>
+          </details>
+          <details class="group border-b border-gray-100 py-4">
+            <summary class="cursor-pointer list-none text-gray-900 flex justify-between gap-4">What if I am default dead?<span class="text-gray-400 group-open:rotate-45 transition-transform">+</span></summary>
+            <p class="mt-2">You have three levers: spend less, grow faster, or raise the missing capital. The calculator tells you how much is missing.</p>
+          </details>
+          <details class="group border-b border-gray-100 py-4">
+            <summary class="cursor-pointer list-none text-gray-900 flex justify-between gap-4">Is my data stored?<span class="text-gray-400 group-open:rotate-45 transition-transform">+</span></summary>
+            <p class="mt-2">No. Everything runs in your browser. Your numbers only live in the link, so you can share the scenario.</p>
+          </details>
+          </div>
+        </section>
+      </article>
+      <footer class="mt-16 pt-6 border-t border-gray-100 text-sm text-gray-400">
+        Made by <a href="https://santiagoaceves.com" class="text-gray-600 hover:text-gray-900">Santiago Aceves</a> ·
+        Based on <a href="https://paulgraham.com/aord.html" class="text-gray-600 hover:text-gray-900">Default Alive or Default Dead?</a>, Paul Graham.
+      </footer>
+    </main>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

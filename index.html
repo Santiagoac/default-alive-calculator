@@ -1,13 +1,89 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title data-default>Calculadora de rentabilidad</title>
+    <title>Calculadora Default Alive: ¿tu startup llega a ser rentable?</title>
+    <meta name="description" content="Calcula gratis si tu startup es default alive: el mes de punto de equilibrio, cuándo se acaba tu caja y cuánto capital te falta. Basada en Paul Graham." />
+    <link rel="canonical" href="https://default-alive.santiagoaceves.com/" />
+    <link rel="alternate" hreflang="es" href="https://default-alive.santiagoaceves.com/" />
+    <link rel="alternate" hreflang="en" href="https://default-alive.santiagoaceves.com/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://default-alive.santiagoaceves.com/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="author" content="Santiago Aceves" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://default-alive.santiagoaceves.com/" />
+    <meta property="og:title" content="Calculadora Default Alive: ¿tu startup llega a ser rentable?" />
+    <meta property="og:description" content="Calcula gratis si tu startup es default alive: el mes de punto de equilibrio, cuándo se acaba tu caja y cuánto capital te falta. Basada en Paul Graham." />
+    <meta property="og:image" content="https://default-alive.santiagoaceves.com/og-es.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="es_MX" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Calculadora Default Alive: ¿tu startup llega a ser rentable?" />
+    <meta name="twitter:description" content="Calcula gratis si tu startup es default alive: el mes de punto de equilibrio, cuándo se acaba tu caja y cuánto capital te falta. Basada en Paul Graham." />
+    <meta name="twitter:image" content="https://default-alive.santiagoaceves.com/og-es.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora Default Alive", "url": "https://default-alive.santiagoaceves.com/", "description": "Calcula gratis si tu startup es default alive: el mes de punto de equilibrio, cuándo se acaba tu caja y cuánto capital te falta. Basada en Paul Graham.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Santiago Aceves", "url": "https://santiagoaceves.com"}}, {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre runway y default alive?", "acceptedAnswer": {"@type": "Answer", "text": "El runway dice cuántos meses dura tu caja si nada cambia. Default alive dice si, con tu crecimiento, llegas a ser rentable antes de que ese runway se acabe."}}, {"@type": "Question", "name": "¿Qué crecimiento mensual debo usar?", "acceptedAnswer": {"@type": "Answer", "text": "El promedio de crecimiento de tus ingresos en los últimos 3 a 6 meses. Si varía mucho, prueba también un escenario conservador."}}, {"@type": "Question", "name": "¿Qué hago si salgo default dead?", "acceptedAnswer": {"@type": "Answer", "text": "Tienes tres palancas: gastar menos, crecer más rápido o levantar el capital que falta. La calculadora te dice cuánto te falta."}}, {"@type": "Question", "name": "¿Se guardan mis datos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todo se calcula en tu navegador. Tus números solo viven en el enlace, para que puedas compartir el escenario."}}]}]</script>
   </head>
-  <body>
-    <div id="root"></div>
+  <body class="bg-white text-gray-600 font-light antialiased">
+    <main class="max-w-3xl mx-auto px-5 sm:px-6 py-6 sm:py-16">
+      <nav class="flex justify-between text-sm text-gray-400">
+        <a href="https://santiagoaceves.com" class="hover:text-gray-900">santiagoaceves.com</a>
+        <a href="/en/" hreflang="en" data-lang-switch class="hover:text-gray-900">EN</a>
+      </nav>
+      <header class="mt-8 sm:mt-20">
+        <h1 class="text-3xl sm:text-4xl font-light tracking-tight text-gray-900">Calculadora Default Alive</h1>
+        <p class="mt-3 sm:text-lg">¿Tu startup llega a ser rentable antes de quedarse sin caja? Pon tus números y lo sabrás al instante.</p>
+      </header>
+      <div class="my-7 sm:my-10 w-8 h-px bg-gray-200"></div>
+      <div id="root"></div>
+      <div class="mt-16 mb-16 w-8 h-px bg-gray-200"></div>
+      <article class="space-y-10 leading-relaxed">
+        <section>
+          <h2 class="text-xl font-normal text-gray-900">¿Qué es default alive?</h2>
+          <p class="mt-3">Paul Graham, cofundador de Y Combinator, llama <em>default alive</em> a una startup que, con sus gastos y su crecimiento actuales, llega a ser rentable antes de que se le acabe el dinero. Si no lo logra, es <em>default dead</em>: para sobrevivir necesita gastar menos, crecer más rápido o levantar capital.</p>
+        </section>
+        <section>
+          <h2 class="text-xl font-normal text-gray-900">Cómo se calcula</h2>
+          <ul class="mt-3 list-disc pl-5 space-y-1.5">
+          <li>Tus ingresos crecen cada mes a tu tasa de crecimiento menos el churn.</li>
+          <li>Tus gastos se mantienen fijos.</li>
+          <li>Cada mes, tu caja sube o baja por la diferencia entre ingresos y gastos.</li>
+          <li>El punto de equilibrio es el primer mes en que los ingresos cubren los gastos y ya no van a la baja.</li>
+          <li>Eres default alive si llegas a ese mes sin que tu caja baje de cero. Simulamos hasta 5 años.</li>
+          </ul>
+        </section>
+        <section>
+          <h2 class="text-xl font-normal text-gray-900">Preguntas frecuentes</h2>
+          <div class="mt-2">
+          <details class="group border-b border-gray-100 py-4">
+            <summary class="cursor-pointer list-none text-gray-900 flex justify-between gap-4">¿Qué diferencia hay entre runway y default alive?<span class="text-gray-400 group-open:rotate-45 transition-transform">+</span></summary>
+            <p class="mt-2">El runway dice cuántos meses dura tu caja si nada cambia. Default alive dice si, con tu crecimiento, llegas a ser rentable antes de que ese runway se acabe.</p>
+          </details>
+          <details class="group border-b border-gray-100 py-4">
+            <summary class="cursor-pointer list-none text-gray-900 flex justify-between gap-4">¿Qué crecimiento mensual debo usar?<span class="text-gray-400 group-open:rotate-45 transition-transform">+</span></summary>
+            <p class="mt-2">El promedio de crecimiento de tus ingresos en los últimos 3 a 6 meses. Si varía mucho, prueba también un escenario conservador.</p>
+          </details>
+          <details class="group border-b border-gray-100 py-4">
+            <summary class="cursor-pointer list-none text-gray-900 flex justify-between gap-4">¿Qué hago si salgo default dead?<span class="text-gray-400 group-open:rotate-45 transition-transform">+</span></summary>
+            <p class="mt-2">Tienes tres palancas: gastar menos, crecer más rápido o levantar el capital que falta. La calculadora te dice cuánto te falta.</p>
+          </details>
+          <details class="group border-b border-gray-100 py-4">
+            <summary class="cursor-pointer list-none text-gray-900 flex justify-between gap-4">¿Se guardan mis datos?<span class="text-gray-400 group-open:rotate-45 transition-transform">+</span></summary>
+            <p class="mt-2">No. Todo se calcula en tu navegador. Tus números solo viven en el enlace, para que puedas compartir el escenario.</p>
+          </details>
+          </div>
+        </section>
+      </article>
+      <footer class="mt-16 pt-6 border-t border-gray-100 text-sm text-gray-400">
+        Hecha por <a href="https://santiagoaceves.com" class="text-gray-600 hover:text-gray-900">Santiago Aceves</a> ·
+        Basada en <a href="https://paulgraham.com/aord.html" class="text-gray-600 hover:text-gray-900">Default Alive or Default Dead?</a>, Paul Graham.
+      </footer>
+    </main>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
