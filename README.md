@@ -1,5 +1,10 @@
 # Default Alive Calculator
 
+> **Moved.** The calculator now lives at https://santiagoaceves.com/default-alive/ and its
+> source in [Santiagoac/santiagoac](https://github.com/Santiagoac/santiagoac/tree/main/landings/default-alive).
+> This repo only redirects default-alive.santiagoaceves.com there (`netlify.toml`).
+> The code below is kept for history; changes go to the new location.
+
 https://default-alive.santiagoaceves.com · English: `/en/`
 
 Tells a startup whether it is *default alive*: with its current expenses and
