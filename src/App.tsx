@@ -8,7 +8,6 @@ type Currency = (typeof CURRENCIES)[number];
 
 const DEFAULTS: Inputs = { mrr: 250000, expenses: 400000, cash: 1500000, growth: 0.1, churn: 0.02 };
 
-// The scenario lives in the URL so it can be shared: ?mrr=…&exp=…&cash=…&g=10&ch=2&cur=MXN
 function readUrl(): { inputs: Inputs; currency: Currency } {
   const q = new URLSearchParams(window.location.search);
   const num = (key: string, fallback: number) => {
@@ -50,7 +49,6 @@ export default function App() {
   const query = toQuery(inputs, currency);
   useEffect(() => {
     window.history.replaceState(null, '', `${window.location.pathname}?${query}`);
-    // Keep the language switch pointing at the same scenario.
     document.querySelectorAll<HTMLAnchorElement>('a[data-lang-switch]').forEach((a) => {
       a.search = query;
     });
@@ -65,14 +63,14 @@ export default function App() {
   else if (result.breakEvenMonth === null) sentence = t.deadNever(result.cashOutMonth);
   else sentence = t.deadShort(result.cashOutMonth!, result.breakEvenMonth, money(result.extraCapital!));
 
-  const copyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Clipboard blocked: the URL in the address bar already has the scenario.
-    }
+  const copyLink = () => {
+    navigator.clipboard.writeText(window.location.href).then(
+      () => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      },
+      () => undefined,
+    );
   };
 
   return (
