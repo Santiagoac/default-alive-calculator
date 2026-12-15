@@ -26,7 +26,6 @@ describe('simulate', () => {
     expect(r.cashOutMonth).toBe(3);
     expect(r.alive).toBe(false);
     expect(r.extraCapital).toBeGreaterThan(0);
-    // With exactly that extra capital, it survives.
     expect(simulate({ ...base, cash: 300_000 + r.extraCapital! }).alive).toBe(true);
   });
 

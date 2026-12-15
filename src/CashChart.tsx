@@ -4,7 +4,6 @@ const W = 640;
 const H = 200;
 const PAD = { top: 16, right: 8, bottom: 24, left: 8 };
 
-// One line: cash at the end of each month. Zero is the line that matters.
 export default function CashChart({
   result,
   format,

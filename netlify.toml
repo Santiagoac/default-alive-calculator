@@ -1,6 +1,3 @@
-# The calculator moved to santiagoaceves.com/default-alive/ (source:
-# github.com/Santiagoac/santiagoac, landings/default-alive/). Everything here
-# 301s there, keeping the path (/en/) and the scenario in the query string.
 [build]
   command = "npm run build"
   publish = "dist"
